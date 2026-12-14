@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MAS investors · Outreach</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f1f1ee;--line:#e4e4df;--line-2:#d6d6cf;
+  --text:#191919;--text-2:#5f5f5a;--text-3:#8a8a83;
+  --accent:#191919;--focus:#257de0;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;
+  --good:#0aac23;--good-ink:#006c10;--warn:#fbb315;--warn-ink:#8a5a00;--crit:#dc3c3d;--crit-ink:#b42324;
+  --seq:#257de0;--seq-soft:#cce3fd;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.03);
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111;--surface:#191919;--surface-2:#222221;--line:#2c2c2a;--line-2:#3a3a37;
+    --text:#efefef;--text-2:#a6a6a0;--text-3:#7d7d77;--accent:#efefef;
+    --s1:#338ced;--s2:#e76624;--s3:#00a888;
+    --good:#0aac23;--good-ink:#3fd35a;--warn:#fbb315;--warn-ink:#fbc94d;--crit:#dc3c3d;--crit-ink:#ff7a7b;
+    --seq:#338ced;--seq-soft:#1757ac;--shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111;--surface:#191919;--surface-2:#222221;--line:#2c2c2a;--line-2:#3a3a37;
+  --text:#efefef;--text-2:#a6a6a0;--text-3:#7d7d77;--accent:#efefef;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;
+  --good:#0aac23;--good-ink:#3fd35a;--warn:#fbb315;--warn-ink:#fbc94d;--crit:#dc3c3d;--crit-ink:#ff7a7b;
+  --seq:#338ced;--seq-soft:#1757ac;--shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--s1)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 24px 64px}
+header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+header.top h1{font-size:18px;font-weight:650;margin:0;letter-spacing:-.01em}
+header.top .sub{color:var(--text-2);font-size:13px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--text-3)}
+.dot.live{background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 22%,transparent)}
+.dot.off{background:var(--warn)}
+.dot.bad{background:var(--crit)}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--surface-2)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:14px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.kpi{padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-top:4px}
+.kpi .h{font-size:12px;color:var(--text-3);margin-top:2px}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.row2{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:14px;align-items:start}
+@media (max-width:1000px){.row2{grid-template-columns:1fr}}
+.card h2{font-size:13.5px;font-weight:620;margin:0}
+.card .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 4px;flex-wrap:wrap}
+.card .hd .note{color:var(--text-3);font-size:12px}
+.card .bd{padding:8px 16px 16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{fill:var(--text-3);font-size:10.5px}
+.gridline{stroke:var(--line);stroke-width:1}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);min-width:150px;display:none}
+.tip b{font-weight:620}
+.tip .r{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-top:3px;color:var(--text-2)}
+.funnel .f{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:10px;margin:9px 0}
+.funnel .f .lab{font-size:12.5px;color:var(--text-2)}
+.funnel .f .bar{height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.funnel .f .bar i{display:block;height:100%;background:var(--seq);border-radius:0 4px 4px 0}
+.funnel .f .val{text-align:right;font-size:12.5px}
+.senders{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+@media (max-width:1000px){.senders{grid-template-columns:1fr}}
+.sender{padding:14px 16px}
+.sender .top{display:flex;align-items:center;gap:8px}
+.sender .em{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sender .role{font-size:12px;color:var(--text-3)}
+.meter{margin-top:10px}
+.meter .ml{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)}
+.meter .mb{height:8px;border-radius:4px;background:var(--surface-2);margin-top:4px;overflow:hidden}
+.meter .mb i{display:block;height:100%;background:var(--seq)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.stats div{background:var(--surface-2);border-radius:8px;padding:7px 8px}
+.stats .k{font-size:11px;color:var(--text-3)}
+.stats .n{font-size:15px;font-weight:620}
+.err{margin-top:10px;font-size:12px;color:var(--crit-ink)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:22px 0 0;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--text-2);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:550;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text)}
+.panel{padding-top:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters input,.filters select{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13px}
+.filters input{min-width:240px;flex:1;max-width:380px}
+.count{color:var(--text-3);font-size:12.5px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-3);font-weight:600;position:sticky;top:0;background:var(--surface);cursor:pointer;user-select:none;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+td .s{color:var(--text-3);font-size:12px}
+.tablewrap{max-height:640px;overflow:auto;border-radius:var(--r)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);white-space:nowrap}
+.st svg{width:11px;height:11px}
+.st.replied{color:var(--good-ink);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.st.bounced{color:var(--crit-ink);border-color:color-mix(in srgb,var(--crit) 45%,transparent);background:color-mix(in srgb,var(--crit) 8%,transparent)}
+.st.auto{color:var(--warn-ink);border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.tag{font-size:11.5px;color:var(--text-2);background:var(--surface-2);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(680px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:39;display:none}
+.scrim.open{display:block}
+.drawer .dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.drawer .dh h3{margin:0;font-size:16px}
+.drawer .db{padding:16px 20px;overflow:auto}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13px;margin-bottom:14px}
+.kv div:nth-child(odd){color:var(--text-3)}
+.mail{border:1px solid var(--line);border-radius:8px;margin:10px 0 14px}
+.mail .mh{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--text-2);display:flex;justify-content:space-between;gap:8px}
+.mail pre{margin:0;padding:12px;white-space:pre-wrap;font:13px/1.55 inherit;font-family:inherit}
+.timeline{list-style:none;margin:0 0 14px;padding:0}
+.timeline li{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.timeline li .when{color:var(--text-3);font-size:12px;margin-left:auto}
+.feed .ev{display:grid;grid-template-columns:150px 120px 1fr;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.feed .ev .t{color:var(--text-3);font-size:12px}
+@media (max-width:700px){.feed .ev{grid-template-columns:1fr}}
+.replies{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.replies{grid-template-columns:1fr}}
+.reply{padding:14px 16px}
+.reply .q{margin:8px 0;padding-left:10px;border-left:3px solid var(--good);color:var(--text-2)}
+.plan h3{font-size:14px;margin:18px 0 6px}
+.plan p,.plan li{color:var(--text-2);max-width:80ch}
+.empty{padding:28px;text-align:center;color:var(--text-3)}
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lock .card{padding:28px;width:min(420px,100%)}
+.lock h1{font-size:18px;margin:0 0 6px}
+.lock p{color:var(--text-2);margin:0 0 16px;font-size:13px}
+.lock input[type=password]{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.lock .rowl{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--text-2)}
+.lock .msg{min-height:18px;color:var(--crit-ink);font-size:12.5px;margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hide{display:none!important}
+.switch{display:flex;gap:4px;margin-bottom:6px}
+.switch a{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;background:var(--surface)}
+.switch a[aria-current]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.senders.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.senders.two{grid-template-columns:1fr}}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:8px;height:8px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line-2)}
+.dots i.on{background:var(--s1);border-color:var(--s1)}
+.dots i.pl{border-style:dashed;border-color:var(--s1)}
+.mbody{padding:4px 14px 6px;font-size:13.5px;line-height:1.55}
+.mbody p{margin:8px 0}.mbody ul{margin:8px 0;padding-left:20px}.mbody li{margin:0 0 6px}
+.banner{margin:0 0 14px;padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--crit) 45%,transparent);background:color-mix(in srgb,var(--crit) 8%,transparent);color:var(--crit-ink);font-size:13px}
+.dh4{font-size:13px;margin:16px 0 6px}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <form class="card" id="lockform" autocomplete="off">
+    <h1>Outreach dashboard</h1>
+    <p>The data on this page is encrypted. Enter the passphrase to unlock it in your browser.</p>
+    <label class="sr" for="pp">Passphrase</label>
+    <input id="pp" type="password" placeholder="Passphrase" autofocus>
+    <div class="rowl"><label><input type="checkbox" id="remember"> Remember on this device</label><button class="btn" type="submit">Unlock</button></div>
+    <div class="msg" id="lockmsg" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" class="wrap hide">
+  <header class="top">
+    <div>
+      <nav class="switch" aria-label="Campaign"><a href="./">PM internship</a><a href="mas.html" aria-current="page">MAS investors</a></nav>
+      <h1>MAS 2027 · investor panel outreach</h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill" id="livepill"><span class="dot"></span><span>Loading</span></span>
+    <span class="pill" id="sendpill"></span>
+    <button class="btn" id="refresh" title="Refresh now">Refresh</button>
+    <button class="btn" id="theme" title="Toggle theme">Theme</button>
+    <button class="btn" id="lockbtn" title="Lock">Lock</button>
+  </header>
+
+  <div class="banner hide" id="banner" role="alert"></div>
+  <section class="grid kpis" id="kpis" aria-label="Key numbers"></section>
+
+  <section class="grid row2">
+    <div class="card">
+      <div class="hd"><h2>MAS mails per day</h2><span class="note" id="daynote"></span><div class="spacer"></div>
+        <div class="legend" id="daylegend"></div></div>
+      <div class="bd"><div class="chart" id="daychart"></div></div>
+    </div>
+    <div class="card">
+      <div class="hd"><h2>How many MAS mails each investor has had</h2></div>
+      <div class="bd funnel" id="ladder"></div>
+      <div class="bd" id="ladnote" style="color:var(--text-3);font-size:12px;padding-top:0"></div>
+    </div>
+  </section>
+
+  <section class="grid senders two" id="senders" aria-label="Sender accounts"></section>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-tab="people">Investors &amp; mails</button>
+    <button role="tab" aria-selected="false" data-tab="needs">Needs you</button>
+    <button role="tab" aria-selected="false" data-tab="copy">The mails</button>
+    <button role="tab" aria-selected="false" data-tab="activity">Activity</button>
+    <button role="tab" aria-selected="false" data-tab="plan">Plan</button>
+    <button role="tab" aria-selected="false" data-tab="runs">Runs</button>
+  </nav>
+
+  <section class="panel" data-panel="people">
+    <div class="filters">
+      <label class="sr" for="q">Search</label>
+      <input id="q" type="search" placeholder="Search name, firm, email…">
+      <select id="fstatus" aria-label="Status"></select>
+      <select id="fsender" aria-label="Account"><option value="">Both accounts</option><option value="coin">ecell-iitkgp.co.in</option><option value="gmail">ecelliitkgp Gmail</option></select>
+      <select id="ftwin" aria-label="Internship overlap"><option value="">Everyone</option><option value="1">Also in internship campaign</option></select>
+      <div class="spacer"></div>
+      <span class="count" id="rcount"></span>
+      <button class="btn" id="csv">Export CSV</button>
+    </div>
+    <div class="card tablewrap"><table id="rtable"><thead><tr>
+      <th data-k="idx">#</th><th data-k="name">Investor</th><th data-k="firm">Firm</th><th data-k="sender">Account</th>
+      <th data-k="count">MAS mails</th><th data-k="status">Status</th><th data-k="next">Next mail</th><th data-k="last">Last contact</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel hide" data-panel="needs"><div class="grid replies" id="needs"></div></section>
+  <section class="panel hide" data-panel="copy"><div id="copy"></div></section>
+  <section class="panel hide" data-panel="activity">
+    <div class="filters"><select id="fev" aria-label="Event type"><option value="">All events</option></select><span class="count" id="evcount"></span></div>
+    <div class="card" style="padding:4px 14px"><div class="feed" id="feed"></div></div>
+  </section>
+  <section class="panel hide plan" data-panel="plan"><div class="card" style="padding:4px 20px 18px" id="plan"></div></section>
+  <section class="panel hide" data-panel="runs"><div class="card tablewrap"><table id="runs"><thead><tr><th>Time (IST)</th><th>Window</th><th>Sending</th><th>Sent</th><th>Errors</th></tr></thead><tbody></tbody></table></div></section>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Investor details"><div class="dh"><div style="flex:1"><h3 id="dtitle"></h3><div class="s" id="dsub" style="color:var(--text-2);font-size:13px"></div></div><button class="btn" id="dclose">Close</button></div><div class="db" id="dbody"></div></aside>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+const OWNER = "rajveerpatel-a11y", REPO = "outreach-live", FILE = "mas.enc.json";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ACCT = {coin:"ecell-iitkgp.co.in", gmail:"ecelliitkgp Gmail"};
+const STATUS = {active:"In sequence", replied:"Replied", bounced:"Bounced", done:"Finished, no reply", skipped:"Skipped"};
+const STEP = n => n === 0 ? "First mail (new mailer)" : `Follow-up ${n}`;
+const EV_LABEL = {sent_initial:"First mail sent", sent_fu1:"Follow-up 1 sent", sent_fu2:"Follow-up 2 sent", sent_fu3:"Follow-up 3 sent", sent_fu4:"Follow-up 4 sent", sent_fu5:"Follow-up 5 sent", sent_fu6:"Follow-up 6 sent", replied:"Reply received", bounced:"Bounced", auto_reply:"Auto-reply", smtp_error:"Send error", imap_error:"Inbox check error", brake:"Paused first mails (bounces)", paused:"Account paused (Gmail pushed back)", cc_bounced:"CC address bounced: sending stopped", dry_send:"Dry run"};
+let DATA = null, PASS = null, sortK = "idx", sortDir = 1, timer = null;
+
+// ------------------------------------------------ theme
+const savedTheme = localStorage.getItem("ol-theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#theme").onclick = () => {
+  const dark = getComputedStyle(document.documentElement).colorScheme === "dark";
+  const t = dark ? "light" : "dark"; document.documentElement.dataset.theme = t; localStorage.setItem("ol-theme", t); if (DATA) render();
+};
+
+// ------------------------------------------------ crypto + fetch
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(blob, pass) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", hash:"SHA-256", salt:b64(blob.salt), iterations:blob.iter}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(blob.iv)}, key, b64(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function fetchBlob() {
+  const tries = [
+    () => fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=main&t=${Date.now()}`, {headers:{Accept:"application/vnd.github.raw+json"}, cache:"no-store"}),
+    () => fetch(`${FILE}?t=${Date.now()}`, {cache:"no-store"})
+  ];
+  for (const t of tries) { try { const r = await t(); if (r.ok) return await r.json(); } catch (e) {} }
+  throw new Error("Could not load data");
+}
+async function load(pass) { DATA = await decrypt(await fetchBlob(), pass); render(); }
+$("#lockform").onsubmit = async e => {
+  e.preventDefault();
+  const p = $("#pp").value; $("#lockmsg").style.color = "var(--text-3)"; $("#lockmsg").textContent = "Decrypting…";
+  try {
+    await load(p); PASS = p; sessionStorage.setItem("ol-pass", p);
+    if ($("#remember").checked) localStorage.setItem("ol-pass", p);
+    $("#lock").classList.add("hide"); $("#app").classList.remove("hide"); $("#lockmsg").textContent = "";
+    clearInterval(timer); timer = setInterval(refresh, 120000);
+  } catch (err) { $("#lockmsg").style.color = ""; $("#lockmsg").textContent = "Wrong passphrase, or the data could not be loaded."; }
+};
+async function refresh() { if (!PASS) return; try { await load(PASS); } catch (e) { setLive(true); } }
+$("#refresh").onclick = refresh;
+$("#lockbtn").onclick = () => { localStorage.removeItem("ol-pass"); sessionStorage.removeItem("ol-pass"); PASS = null; DATA = null; clearInterval(timer); location.reload(); };
+const remembered = localStorage.getItem("ol-pass") || sessionStorage.getItem("ol-pass");
+if (remembered) { $("#pp").value = remembered; $("#remember").checked = !!localStorage.getItem("ol-pass"); $("#lockform").requestSubmit(); }
+
+// ------------------------------------------------ helpers
+const fmtDate = s => s ? new Date(s.length <= 10 ? s + "T12:00:00+05:30" : s).toLocaleDateString("en-IN", {day:"numeric", month:"short", timeZone:"Asia/Kolkata"}) : "—";
+const fmtDT = s => s ? new Date(s).toLocaleString("en-IN", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Kolkata"}) : "—";
+const ago = s => { const m = (Date.now() - new Date(s)) / 60000; return m < 2 ? "just now" : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+const statusOf = r => r.status === "active" && !r.next ? "done" : r.status;
+const lastContact = r => r.history.length ? r.history[r.history.length - 1].date : "";
+const baseSubject = s => String(s || "").replace(/^(\s*(re|fwd?)\s*:\s*)+/i, "").trim();
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+function mailHTML(r, step) {
+  const t = step === 0 ? DATA.templates.initial : DATA.templates.followups[step - 1];
+  let h = `<p>Hello ${esc(r.name)},</p>`;
+  for (const [k, b] of t.blocks) h += k === "ul" ? `<ul>${b.map(li => `<li>${inline(li)}</li>`).join("")}</ul>` : `<p>${inline(b)}</p>`;
+  const sig = (DATA.signature_text || "").split("\n").map(esc).join("<br>");
+  return h + (t.closing ? `<p>${esc(t.closing)}</p><p class="s" style="border-left:3px solid #4a86e8;padding-left:10px">${sig}<br><i>+ E-Cell logo</i></p>`
+                       : `<p>${(t.sign || []).map(esc).join("<br>")}</p>`);
+}
+function subjectFor(r) { return r.history.length ? "Re: " + baseSubject(r.history[r.history.length - 1].subject) : DATA.templates.initial.subject; }
+function stBadge(s) { const cls = {replied:"replied", bounced:"bounced"}[s] || ""; return `<span class="st ${cls}">${esc(STATUS[s] || s)}</span>`; }
+function dots(r) {
+  const max = DATA.config.max_mails, done = r.mails_so_far, planned = r.plan.length;
+  let h = '<span class="dots" aria-label="' + done + ' of ' + max + ' mails sent">';
+  for (let i = 0; i < max; i++) h += `<i class="${i < done ? "on" : i < done + planned ? "pl" : ""}"></i>`;
+  return h + `</span> <span class="s num">${done}/${max}</span>`;
+}
+function setLive(stale) {
+  const t = DATA && (DATA.state_updated_at || DATA.generated_at);
+  $("#livepill").innerHTML = `<span class="dot ${stale ? "bad" : "live"}"></span><span>${stale ? "Could not refresh" : "Updated " + esc(t ? ago(t) : "")}</span>`;
+}
+
+// ------------------------------------------------ render
+function render() {
+  const R = DATA.recipients, C = DATA.config;
+  R.forEach((r, i) => r.idx = i + 1);
+  setLive(false);
+  $("#sendpill").innerHTML = DATA.paused ? `<span class="dot bad"></span><span>Stopped</span>` : DATA.sending_enabled ? `<span class="dot live"></span><span>Sending on</span>` : `<span class="dot off"></span><span>Sending paused</span>`;
+  $("#banner").classList.toggle("hide", !DATA.paused);
+  $("#banner").textContent = DATA.paused ? "Sending is stopped: " + DATA.paused : "";
+  const act = R.filter(r => statusOf(r) === "active"), rep = R.filter(r => r.status === "replied"), bnc = R.filter(r => r.status === "bounced");
+  const earlier = R.reduce((a, r) => a + r.history.filter(h => h.source === "earlier").length, 0);
+  const mine = R.reduce((a, r) => a + r.history.filter(h => h.source !== "earlier").length, 0);
+  const planned = Object.values(DATA.per_day_planned).reduce((a, d) => a + d.initial + d.followup, 0);
+  $("#subtitle").textContent = `${R.length} investors · event ${C.event_date} · first mails CC ${C.cc.map(c => c[0]).join(" and ")}`;
+  const kpi = (l, v, h, sw) => `<div class="card kpi"><div class="l">${sw ? `<span class="sw" style="background:${sw}"></span>` : ""}${esc(l)}</div><div class="v num">${v}</div><div class="h">${esc(h)}</div></div>`;
+  $("#kpis").innerHTML = [
+    kpi("Investors", R.length, `${act.length} still in the sequence`),
+    kpi("Mails sent before", earlier, "MailPulse, GMass, by hand"),
+    kpi("Sent by this system", mine, `${planned} more planned`, "var(--s1)"),
+    kpi("Replies", rep.length, "stop all follow-ups", "var(--good)"),
+    kpi("Bounced", bnc.length, "never mailed again", "var(--crit)"),
+    kpi("Finished, no reply", R.filter(r => statusOf(r) === "done").length, `all ${C.max_mails} mails sent`),
+    kpi("Also in internship", R.filter(r => r.internship).length, "same person, both campaigns", "var(--warn)")
+  ].join("");
+  renderChart(); renderLadder(); renderSenders(); renderTable(); renderNeeds(); renderCopy(); renderFeed(); renderPlan(); renderRuns();
+}
+
+function renderChart() {
+  const A = DATA.per_day_actual, P = DATA.per_day_planned;
+  const days = [...new Set([...Object.keys(A), ...Object.keys(P)])].sort();
+  if (!days.length) { $("#daychart").innerHTML = '<div class="empty">No mails yet.</div>'; return; }
+  const rows = days.map(d => ({d, ai: (A[d] || {}).initial || 0, af: (A[d] || {}).followup || 0, pi: (P[d] || {}).initial || 0, pf: (P[d] || {}).followup || 0}));
+  const max = Math.max(1, ...rows.map(r => r.ai + r.af + r.pi + r.pf));
+  const W = 760, H = 240, L = 30, B = 22, bw = Math.max(4, Math.min(22, (W - L) / rows.length - 3));
+  const x = i => L + i * ((W - L) / rows.length) + ((W - L) / rows.length - bw) / 2, y = v => (H - B) * (1 - v / max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="MAS mails per day, sent and planned"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="2.4"/></pattern></defs>`;
+  for (const g of [0, .5, 1]) s += `<line class="gridline" x1="${L}" x2="${W}" y1="${y(max * g)}" y2="${y(max * g)}"/><text class="axis" x="${L - 6}" y="${y(max * g) + 3}" text-anchor="end" style="fill:var(--text-3);font-size:10.5px">${Math.round(max * g)}</text>`;
+  rows.forEach((r, i) => {
+    let base = 0; const seg = (v, fill, hatch) => { if (!v) return ""; const y0 = y(base + v), h = y(base) - y0; base += v; return `<rect x="${x(i)}" y="${y0 + 1}" width="${bw}" height="${Math.max(h - 2, 1)}" rx="2" ${hatch ? `fill="url(#hatch)" style="color:${fill}" stroke="${fill}" stroke-width=".8"` : `fill="${fill}"`}/>`; };
+    s += `<g data-i="${i}">` + seg(r.ai, "var(--s1)") + seg(r.af, "var(--s2)") + seg(r.pi, "var(--s1)", 1) + seg(r.pf, "var(--s2)", 1) + `<rect x="${x(i) - 2}" y="0" width="${bw + 4}" height="${H - B}" fill="transparent"/></g>`;
+    if (i % Math.ceil(rows.length / 9) === 0) s += `<text x="${x(i) + bw / 2}" y="${H - 6}" text-anchor="middle" style="fill:var(--text-3);font-size:10.5px">${esc(fmtDate(r.d))}</text>`;
+  });
+  $("#daychart").innerHTML = s + "</svg>";
+  $("#daylegend").innerHTML = `<span><i class="sw" style="background:var(--s1)"></i>First mail</span><span><i class="sw" style="background:var(--s2)"></i>Follow-up</span><span><i class="sw" style="border:1px dashed var(--text-3)"></i>Planned</span>`;
+  const sent = rows.reduce((a, r) => a + r.ai + r.af, 0), pl = rows.reduce((a, r) => a + r.pi + r.pf, 0);
+  $("#daynote").textContent = `${sent} sent · ${pl} planned (replies remove follow-ups)`;
+  $$("#daychart g[data-i]").forEach(g => {
+    g.onmousemove = e => { const r = rows[+g.dataset.i]; const t = $("#tip"); t.style.display = "block"; t.style.left = e.clientX + 14 + "px"; t.style.top = e.clientY + 10 + "px";
+      t.innerHTML = `<b>${esc(fmtDate(r.d))}</b>` + [["First mails sent", r.ai], ["Follow-ups sent", r.af], ["First mails planned", r.pi], ["Follow-ups planned", r.pf]].filter(x => x[1]).map(x => `<div class="r"><span>${x[0]}</span><b class="num">${x[1]}</b></div>`).join(""); };
+    g.onmouseleave = () => $("#tip").style.display = "none";
+  });
+}
+
+function renderLadder() {
+  const R = DATA.recipients, max = DATA.config.max_mails, c = Array(max + 1).fill(0), p = Array(max + 1).fill(0);
+  R.filter(r => r.status === "active").forEach(r => { c[Math.min(r.mails_so_far, max)]++; p[Math.min(r.mails_so_far + r.plan.length, max)]++; });
+  const top = Math.max(1, ...c);
+  $("#ladder").innerHTML = c.map((v, i) => `<div class="f"><div class="lab">${i === 0 ? "Not mailed yet" : i + (i === 1 ? " mail" : " mails")}</div><div class="bar"><i style="width:${v / top * 100}%"></i></div><div class="val num">${v}</div></div>`).join("");
+  $("#ladnote").textContent = `Investors still in the sequence. By the end of the plan: ${p[max]} will have had all ${max}, ${p.slice(0, max).reduce((a, b) => a + b, 0)} fewer (they run out of time before ${fmtDate(DATA.config.stop_after)}).`;
+}
+
+function renderSenders() {
+  $("#senders").innerHTML = Object.entries(DATA.senders).map(([k, s]) => {
+    const t = s.today.initial + s.today.followup;
+    const err = s.smtp_error || s.imap_error;
+    return `<div class="card sender"><div class="top"><span class="dot ${s.configured ? (err ? "bad" : "live") : "off"}"></span><div style="min-width:0"><div class="em">${esc(s.email)}</div><div class="role">${esc(ACCT[k])} · ${s.configured ? (err ? "Error" : "Connected") : "Password not added yet"}${s.paused_until ? " · paused until " + esc(fmtDT(s.paused_until)) : ""}</div></div></div>
+      <div class="meter"><div class="ml"><span>Mails today</span><span class="num">${t} / ${s.daily_total}</span></div><div class="mb"><i style="width:${Math.min(100, t / s.daily_total * 100)}%"></i></div></div>
+      <div class="stats"><div><div class="k">Investors</div><div class="n num">${s.assigned}</div></div><div><div class="k">Sent here</div><div class="n num">${s.sent_total}</div></div><div><div class="k">New / day</div><div class="n num">${s.daily_initial}</div></div><div><div class="k">Starts</div><div class="n">${esc(fmtDate(s.start))}</div></div></div>
+      ${err ? `<div class="err">${esc(err)}</div>` : ""}</div>`;
+  }).join("");
+}
+
+function filtered() {
+  const q = $("#q").value.trim().toLowerCase(), s = $("#fstatus").value, se = $("#fsender").value, tw = $("#ftwin").value;
+  return DATA.recipients.filter(r => (!s || statusOf(r) === s) && (!se || r.sender === se) && (!tw || r.internship) &&
+    (!q || [r.name, r.firm, r.email, r.note].join(" ").toLowerCase().includes(q)));
+}
+function renderTable() {
+  const sel = $("#fstatus"), cur = sel.value;
+  sel.innerHTML = `<option value="">All statuses</option>` + Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(""); sel.value = cur;
+  const key = r => ({idx:r.idx, name:r.name, firm:r.firm, sender:r.sender, count:r.mails_so_far, status:statusOf(r), next:(r.next || {}).date || "9", last:lastContact(r)}[sortK]);
+  const rows = filtered().sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * sortDir);
+  $("#rcount").textContent = `${rows.length} investors`;
+  $("#rtable tbody").innerHTML = rows.map(r => `<tr tabindex="0" data-id="${esc(r.id)}"><td class="num s">${r.idx}</td>
+    <td><b>${esc(r.name)}</b>${r.internship ? ' <span class="tag" title="Also in your internship campaign">internship too</span>' : ""}<div class="s">${esc(r.email)}</div></td>
+    <td>${esc(r.firm) || '<span class="s">—</span>'}</td><td class="s" style="white-space:nowrap">${esc(ACCT[r.sender])}</td><td>${dots(r)}</td><td>${stBadge(statusOf(r))}</td>
+    <td>${r.next ? `${esc(STEP(r.next.step))}<div class="s">${esc(fmtDate((r.plan[0] || {}).date || r.next.date))}</div>` : '<span class="s">—</span>'}</td>
+    <td class="s">${esc(fmtDate(lastContact(r)))}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">No investors match.</td></tr>`;
+  $$("#rtable tbody tr[data-id]").forEach(tr => { tr.onclick = () => openDrawer(tr.dataset.id); tr.onkeydown = e => { if (e.key === "Enter") openDrawer(tr.dataset.id); }; });
+}
+["#q", "#fstatus", "#fsender", "#ftwin"].forEach(s => $(s).addEventListener("input", renderTable));
+$$("#rtable th").forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; renderTable(); });
+$("#csv").onclick = () => {
+  const cols = ["idx", "name", "firm", "email", "sender", "mails_so_far", "status", "next_step", "next_date", "last_contact", "note", "internship"];
+  const rows = filtered().map(r => [r.idx, r.name, r.firm, r.email, ACCT[r.sender], r.mails_so_far, statusOf(r), r.next ? STEP(r.next.step) : "", (r.plan[0] || {}).date || "", lastContact(r).slice(0, 10), r.note, r.internship || ""]);
+  const csv = [cols, ...rows].map(a => a.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = "mas-investors.csv"; a.click();
+};
+
+function openDrawer(id) {
+  const r = DATA.recipients.find(x => x.id === id), C = DATA.config;
+  $("#dtitle").textContent = r.name; $("#dsub").textContent = [r.firm, r.email].filter(Boolean).join(" · ");
+  let h = `<div class="kv"><div>Status</div><div>${stBadge(statusOf(r))}${r.note ? ` <span class="s">${esc(r.note)}</span>` : ""}</div>
+    <div>Account</div><div>${esc(DATA.senders[r.sender].email)}</div><div>CC</div><div>${C.cc.map(c => esc(`${c[0]} <${c[1]}>`)).join("<br>")}</div>
+    <div>MAS mails</div><div>${dots(r)}</div>${r.internship ? `<div>Internship</div><div>Also in your internship campaign (${esc(r.internship)})</div>` : ""}</div>`;
+  if (r.reply) h += `<div class="card reply" style="margin-bottom:14px"><b>Replied ${esc(fmtDT(r.reply.replied_at))}</b><div class="q">${esc(r.reply.reply_snippet)}</div></div>`;
+  h += `<h4 class="dh4">What they have had</h4><ul class="timeline">` + (r.history.map(x => `<li><span class="tag">${x.kind === "initial" ? "First mail" : "Follow-up"}</span><span>${esc(baseSubject(x.subject))}</span><span class="when">${esc(fmtDT(x.date))} · ${esc(x.source)}</span></li>`).join("") || `<li class="s">Nothing yet. They get the new mailer first.</li>`) + "</ul>";
+  if (r.plan.length) {
+    h += `<h4 class="dh4">What they will get</h4>`;
+    for (const p of r.plan) h += `<div class="mail"><div class="mh"><span><b>${esc(STEP(p.step))}</b> · ${esc(p.step === 0 ? DATA.templates.initial.subject : subjectFor(r))}</span><span>${esc(fmtDate(p.date))}</span></div><div class="mbody">${mailHTML(r, p.step)}</div></div>`;
+  } else if (statusOf(r) === "active") h += `<p class="s">No more mails fit before ${esc(fmtDate(C.stop_after))}.</p>`;
+  $("#dbody").innerHTML = h;
+  $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#dclose").focus();
+}
+const closeDrawer = () => { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); };
+$("#dclose").onclick = closeDrawer; $("#scrim").onclick = closeDrawer; document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+function renderNeeds() {
+  const rep = DATA.recipients.filter(r => r.status === "replied").sort((a, b) => ((b.reply || {}).replied_at || "").localeCompare((a.reply || {}).replied_at || ""));
+  const bnc = DATA.recipients.filter(r => r.status === "bounced");
+  $("#needs").innerHTML = rep.map(r => `<div class="card reply"><div style="display:flex;gap:8px;align-items:center"><b>${esc(r.name)}</b><span class="s">${esc(r.firm)}</span><div class="spacer"></div><button class="btn" data-open="${esc(r.id)}">Open</button></div>
+      <div class="q">${esc(r.reply ? r.reply.reply_snippet : r.note)}</div><div class="s">${esc(r.email)}${r.reply ? " · " + esc(fmtDT(r.reply.replied_at)) : " · before this system"}</div></div>`).join("")
+    + `<div class="card reply"><b>Bounced addresses (${bnc.length})</b><div class="s" style="margin-top:8px">${bnc.map(r => esc(r.email)).join(", ") || "None"}</div></div>`;
+  $$("#needs [data-open]").forEach(b => b.onclick = () => openDrawer(b.dataset.open));
+}
+
+function renderCopy() {
+  const T = DATA.templates, C = DATA.config, demo = {name:"Investor Name"};
+  const gaps = C.gap_business_days;
+  let h = `<p class="s" style="max-width:80ch">Every mail goes as HTML with a plain-text copy, from the account that first wrote to that investor, CC ${esc(C.cc.map(c => c[1]).join(", "))}. Follow-ups are replies in the investor's existing thread, so they read as one conversation.</p>`;
+  h += `<div class="mail"><div class="mh"><span><b>First mail</b> (only investors never mailed) · ${esc(T.initial.subject)}</span></div><div class="mbody">${mailHTML(demo, 0)}</div></div>`;
+  T.followups.forEach((f, i) => h += `<div class="mail"><div class="mh"><span><b>${esc(f.label)}</b> · Re: (their thread)</span><span>${gaps[i]} working days after the previous mail</span></div><div class="mbody">${mailHTML(demo, i + 1)}</div></div>`);
+  $("#copy").innerHTML = h;
+}
+
+function renderFeed() {
+  const sel = $("#fev"), cur = sel.value, kinds = [...new Set(DATA.events.map(e => e.kind))];
+  sel.innerHTML = `<option value="">All events</option>` + kinds.map(k => `<option value="${esc(k)}">${esc(EV_LABEL[k] || k)}</option>`).join(""); sel.value = cur;
+  const byId = Object.fromEntries(DATA.recipients.map(r => [r.id, r]));
+  const list = DATA.events.filter(e => !sel.value || e.kind === sel.value).slice().reverse();
+  $("#evcount").textContent = `${list.length} events`;
+  $("#feed").innerHTML = list.slice(0, 400).map(e => { const r = byId[e.rid];
+    return `<div class="ev"><div class="t">${esc(fmtDT(e.t))}</div><div>${esc(EV_LABEL[e.kind] || e.kind)}</div><div>${r ? `<a href="#" data-open="${esc(r.id)}">${esc(r.name)}</a> <span class="s">${esc(r.firm)}</span> · ` : ""}<span class="s">${esc(ACCT[e.sender] || "")}</span>${e.detail ? `<div class="s">${esc(e.detail)}</div>` : ""}</div></div>`; }).join("") || `<div class="empty">Nothing has been sent by this system yet.</div>`;
+  $$("#feed [data-open]").forEach(a => a.onclick = ev => { ev.preventDefault(); openDrawer(a.dataset.open); });
+}
+$("#fev").addEventListener("input", renderFeed);
+
+function renderPlan() {
+  const C = DATA.config, R = DATA.recipients, S = DATA.senders;
+  const earlier = R.filter(r => r.history.some(h => h.source === "earlier")).length;
+  $("#plan").innerHTML = `
+  <h3>Who gets what</h3><ul>
+    <li>${R.length} investors from the MAS sheet and earlier MailPulse and GMass sends. ${earlier} have already had at least one MAS mail; ${R.filter(r => !r.history.length && r.status === "active").length} have had none and start with the new mailer.</li>
+    <li>Nobody gets more than ${C.max_mails} MAS mails in total, counting the ones already sent. Someone who has had 4 gets 3 more.</li>
+    <li>Follow-ups continue each investor's existing thread from the account that mailed them before, so it reads as one conversation.</li>
+    <li>First mails CC ${C.cc.map(c => esc(c[0] + " (" + c[1] + ")")).join(" and ")}. Follow-ups go to the investor only.</li>
+    <li>Anyone who replied, bounced, or was marked as handled is never mailed again. Replies from Sanya, Yash or you in a thread don't count as investor replies.</li></ul>
+  <h3>When</h3><ul>
+    <li>Follow-ups are spaced ${C.gap_business_days.join(", ")} working days apart. Weekdays only, ${C.windows.map(w => w.join("–")).join(" and ")} IST.</li>
+    <li>Paused ${C.blackout.map(b => `${fmtDate(b[0])} to ${fmtDate(b[1])}`).join(", ")}. The last MAS mail goes by ${fmtDate(C.stop_after)}, about a week before the event (${esc(C.event_date)}).</li>
+    <li>Per day: ${Object.values(S).map(s => `${esc(s.email)} up to ${s.daily_total}`).join(", ")}.</li></ul>
+  <h3>Safety</h3><ul>
+    <li>If the CC address bounces, all MAS sending stops until it's fixed. Too many bounces in a day stop first mails for that day; a "try again later" from Gmail pauses that account until the next morning.</li></ul>`;
+}
+
+function renderRuns() {
+  $("#runs tbody").innerHTML = DATA.runs.slice().reverse().slice(0, 200).map(r => `<tr style="cursor:default"><td>${esc(fmtDT(r.t))}</td><td>${r.in_window ? "Inside" : "Outside"}</td><td>${r.enabled ? (r.dry ? "Dry run" : "On") : "Paused"}</td><td class="num">${r.sent}</td><td class="s">${esc((r.errors || []).join("; "))}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">No runs yet.</td></tr>`;
+}
+
+$$("#tabs button").forEach(b => b.onclick = () => {
+  $$("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  $$("[data-panel]").forEach(p => p.classList.toggle("hide", p.dataset.panel !== b.dataset.tab));
+  history.replaceState(null, "", "#" + b.dataset.tab);
+});
+const startTab = $(`#tabs button[data-tab="${location.hash.slice(1)}"]`); if (startTab) startTab.click();
+})();
+</script>
+</body>
+</html>
