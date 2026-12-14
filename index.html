@@ -549,7 +549,7 @@ function renderPlan() {
     <li>Every subject mentions IIT KGP. Nobody at Rapido or Scaler is mailed. Most mail goes from the IIT KGP account (Google allows it 2,000 a day); the two Gmail accounts take the last part of Tier 3.</li>
     <li>CV is a Drive link in the signature. Nothing is attached. Mails are plain text with a simple HTML copy, and there are no tracking pixels (they hurt deliverability for cold mail).</li></ul>
   <h3>When</h3><ul>
-    <li>Sending starts ${esc(fmtDate(C.waves["1"]))}, in rank order: Tier 1, then Tier 2, then Tier 3. Weekdays only, ${C.windows.map(w => w.join("–")).join(" and ")} IST (lunch is skipped).</li>
+    <li>Sending starts ${esc(fmtDate(C.waves["1"]))}, in rank order: Tier 1, then Tier 2, then Tier 3. Weekdays only, ${C.windows.map(w => w.join("–")).join(" and ")} IST.</li>
     <li>Paused ${C.blackout.map(b => `${fmtDate(b[0])} to ${fmtDate(b[1])}`).join(", ")} (Christmas and New Year, when founders read less mail).</li>
     <li>A run every ${C.tick_minutes} minutes sends a few mails per account, so a day's mails are spread across the window rather than going out in a burst.</li></ul>
   <h3>Per account</h3><table><thead><tr><th>Account</th><th>Starts</th><th>New / day</th><th>Total / day</th><th>Warm-up</th><th>Assigned</th></tr></thead><tbody>${Object.entries(S).map(([k, s]) => `<tr style="cursor:default"><td>${esc(s.email)}</td><td>${esc(fmtDate(s.start))}</td><td class="num">${s.daily_initial}</td><td class="num">${s.daily_total}</td><td>${s.ramp && s.ramp.length ? esc(s.ramp.join(" → ")) : "—"}</td><td class="num">${R.filter(r => r.sender_planned === k).length}</td></tr>`).join("")}</tbody></table>
